@@ -11799,7 +11799,7 @@
 					]
 				},
 				"useGithubWorkflowScopedPermissions": {
-					"description": "Disallow permissions: write-all in GitHub Actions workflows.\nSee https://biomejs.dev/linter/rules/use-github-workflow-scoped-permissions",
+					"description": "Disallow permissions: write-all and permissions: read-all in GitHub Actions workflows.\nSee https://biomejs.dev/linter/rules/use-github-workflow-scoped-permissions",
 					"anyOf": [
 						{
 							"$ref": "#/$defs/UseGithubWorkflowScopedPermissionsConfiguration"

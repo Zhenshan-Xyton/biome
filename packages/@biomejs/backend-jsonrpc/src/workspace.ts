@@ -4397,7 +4397,7 @@ export interface Nursery {
 	 */
 	useGithubWorkflowName?: UseGithubWorkflowNameConfiguration;
 	/**
-	 * Disallow permissions: write-all in GitHub Actions workflows.
+	 * Disallow permissions: write-all and permissions: read-all in GitHub Actions workflows.
 	 * See https://biomejs.dev/linter/rules/use-github-workflow-scoped-permissions
 	 */
 	useGithubWorkflowScopedPermissions?: UseGithubWorkflowScopedPermissionsConfiguration;
