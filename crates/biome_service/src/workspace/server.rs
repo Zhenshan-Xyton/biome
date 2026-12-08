@@ -1783,7 +1783,7 @@ impl WorkspaceServerWithDb<'_> {
                     ),
                     None => snippet_params
                         .into_iter()
-                        .map(|snippet| (snippet.fix_all)(snippet.params))
+                        .map(|snippet| (snippet.fix_all)(snippet.params, None))
                         .collect(),
                 };
 
@@ -1876,6 +1876,10 @@ impl WorkspaceServerWithDb<'_> {
                 }
 
                 if !new_snippets.is_empty() {
+                    // The text of the request is an earlier text too.
+                    if seen_hosts.is_empty() {
+                        seen_hosts.insert(state.parsed.send_node(&state.db).into_source_text());
+                    }
                     let UpdatedSnippets {
                         root: new_root,
                         written,
@@ -1941,28 +1945,31 @@ impl WorkspaceServerWithDb<'_> {
             }
         }
 
-        let Some(fix_result) = fix_all(FixAllParams {
-            parsed_source: state.parsed.clone(),
-            fix_file_mode,
-            settings: &settings,
-            biome_path: &path,
-            workspace_db: state.db.clone(),
-            #[cfg(feature = "html_embeds")]
-            embedded_data,
-            #[cfg(feature = "module_graph")]
-            module_db,
-            project_layout: self.project_layout.clone(),
-            document_file_source: state.file_source,
-            only: &only,
-            skip: &skip,
-            rule_categories,
-            suppression_reason,
-            enabled_rules: &enabled_rules,
-            plugins,
-            working_directory: Some(working_directory.as_path()),
-            collect_final_diagnostics,
-            withhold_fixes: false,
-        })?
+        let Some(fix_result) = fix_all(
+            FixAllParams {
+                parsed_source: state.parsed.clone(),
+                fix_file_mode,
+                settings: &settings,
+                biome_path: &path,
+                workspace_db: state.db.clone(),
+                #[cfg(feature = "html_embeds")]
+                embedded_data,
+                #[cfg(feature = "module_graph")]
+                module_db,
+                project_layout: self.project_layout.clone(),
+                document_file_source: state.file_source,
+                only: &only,
+                skip: &skip,
+                rule_categories,
+                suppression_reason,
+                enabled_rules: &enabled_rules,
+                plugins,
+                working_directory: Some(working_directory.as_path()),
+                collect_final_diagnostics,
+                withhold_fixes: false,
+            },
+            None,
+        )?
         else {
             return Ok(None);
         };
