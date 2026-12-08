@@ -1,5 +1,33 @@
 # @biomejs/biome
 
+## 2.6.11
+
+### Patch Changes
+
+- [#13602](https://github.com/biomejs/biome/pull/13602) [`0ccda56`](https://github.com/biomejs/biome/commit/0ccda5661afb3199e7066a77fa08dab9b3fbb6ad) Thanks [@jaeminbird](https://github.com/jaeminbird)! - Fixed the formatting of a type aliases. Now the alias is formatted on multiple lines only if it doesn't fit the `lineWidth`.
+  
+  ```diff
+    type Browser =
+  -   | "chromium"
+  -   | "webkit"
+  -   | "firefox"
+  -   | "chromium-msedge"
+  -   | "chromium-chrome";
+  +   "chromium" | "webkit" | "firefox" | "chromium-msedge" | "chromium-chrome";
+  ```
+
+- [#13689](https://github.com/biomejs/biome/pull/13689) [`e53aedc`](https://github.com/biomejs/biome/commit/e53aedc8d3fb11129b959b102d3f3d1aefc1b44a) Thanks [@ematipico](https://github.com/ematipico)! - Fixed [#13667](https://github.com/biomejs/biome/issues/13667), where format on type and format range wasn't properly wired for Markdown and YAML languages. Now the Biome Language Server doesn't throw an error anymore, and it correctly formats the files.
+
+- [#13692](https://github.com/biomejs/biome/pull/13692) [`00286fc`](https://github.com/biomejs/biome/commit/00286fc4dd84d257892941bf35ec8f3f03231241) Thanks [@ematipico](https://github.com/ematipico)! - Fixed an issue where an editor that reloaded its configuration could stop the Biome daemon from indexing new files that another editor still needed for the same project, for example for project rules such as [`noImportCycles`](https://biomejs.dev/linter/rules/no-import-cycles/). A project indexed for project rules now stays indexed for them until it is closed.
+
+- [#13656](https://github.com/biomejs/biome/pull/13656) [`1e26add`](https://github.com/biomejs/biome/commit/1e26addf36d22aa7643bfb6fbf1fddbb71e829c4) Thanks [@github-actions](https://github.com/apps/github-actions)! - The [noRestrictedDependencies](https://biomejs.dev/linter/rules/no-restricted-dependencies/) rule has been updated with new module replacement data, it should now detect for more relevant replacements.
+
+- [#13668](https://github.com/biomejs/biome/pull/13668) [`f294c1c`](https://github.com/biomejs/biome/commit/f294c1cc570c4bfd58702047abe9928d02f88bc9) Thanks [@ematipico](https://github.com/ematipico)! - Fixed `biome check` reporting formatting diagnostics for files inside a folder excluded by `formatter.includes`, such as `"!**/folder"`. Biome now matches the folders of a file against the `includes` of the formatter, linter, and assist, so these files are no longer formatted when other features still process them.
+
+- [#13576](https://github.com/biomejs/biome/pull/13576) [`837bf48`](https://github.com/biomejs/biome/commit/837bf485bec145fa5bc2316111b590eb164c77d1) Thanks [@diluuuu10](https://github.com/diluuuu10)! - Fixed [#13518](https://github.com/biomejs/biome/issues/13518): the [`useRegexpExec`](https://biomejs.dev/linter/rules/use-regexp-exec/) rule now reports optional chaining calls to `match()` on nullable strings.
+
+- [#13657](https://github.com/biomejs/biome/pull/13657) [`2782fe1`](https://github.com/biomejs/biome/commit/2782fe170d2b8dce2c7f30d557f25dbf1f68c90e) Thanks [@github-actions](https://github.com/apps/github-actions)! - Updated the Baseline data of the [`useBaseline`](https://biomejs.dev/linter/rules/use-baseline/) rule. The rule now reports CSS features according to their latest Baseline status.
+
 ## 2.6.10
 
 ### Patch Changes
